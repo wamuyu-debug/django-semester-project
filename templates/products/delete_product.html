@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+{% block title %}Delete Product | StockWise{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Delete Product</h1>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ product.name }}</strong>?
+    </p>
+
+    <p style="color:#dc4c4c; margin-bottom:20px;">
+        Warning: This action cannot be undone.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-danger">
+            Yes, Delete Product
+        </button>
+    </form>
+
+    <div class="form-link">
+        <a href="{% url 'product_list' %}">Cancel and Return to Inventory</a>
+    </div>
+
+</div>
+
+{% endblock %}

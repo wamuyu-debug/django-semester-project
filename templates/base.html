@@ -1,16 +1,40 @@
+
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Django Semester Project</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StockWise{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
+
 <body>
 
-    <header>
-        <h1>My Django Semester Project</h1>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">S</span>
+            <span>StockWise</span>
+        </div>
+
+        {% if user.is_authenticated %}
+        <div class="user-section">
+            <span>Welcome, {{ user.username }}</span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+        {% endif %}
     </header>
 
     {% block content %}
     {% endblock %}
+
+    <footer class="footer">
+        <p>&copy; 2026 StockWise Inventory Management System. All rights reserved.</p>
+    </footer>
 
 </body>
 </html>

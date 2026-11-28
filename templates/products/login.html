@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | StockWise{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Welcome Back!</h1>
+
+    <p>Log in to access your StockWise inventory dashboard.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Login to StockWise
+        </button>
+    </form>
+
+    <div class="form-link">
+        <p>Don't have an account?</p>
+        <a href="{% url 'register' %}">Create an Account</a>
+    </div>
+
+</div>
+
+{% endblock %}

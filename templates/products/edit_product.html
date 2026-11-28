@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Product | StockWise{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Edit Product</h1>
+    <p>Update the information for {{ form.instance.name }}.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Update Product
+        </button>
+    </form>
+
+    <div class="form-link">
+        <a href="{% url 'product_list' %}">← Back to Inventory</a>
+    </div>
+
+</div>
+
+{% endblock %}
